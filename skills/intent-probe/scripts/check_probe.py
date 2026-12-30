@@ -212,6 +212,44 @@ def without(parsed, origin):
             "meaning": "not_evaluated"}
 
 
+def trace(parsed, target):
+    """一つの判断から原資料へ戻り、途中で合流する参照も残す。"""
+    doc, _, origins, warnings = parsed
+    items = doc["items"]
+    require(identifier(target) and target in items, "調べる項目 ID が見つかりません")
+    pending = [target]
+    links = {}
+    sources = defaultdict(set)
+    unresolved = {}
+    while pending:
+        key = pending.pop()
+        if key in links:
+            continue
+        item = items[key]
+        if item["kind"] in FACT:
+            sid = item["source"]
+            sources[doc["sources"][sid]["origin"]].add(sid)
+            links[key] = [sid]
+        else:
+            links[key] = sorted(item["uses"])
+            pending.extend(links[key])
+            if item["kind"] == "assessment" and item["status"] in {"open", "conflict"}:
+                unresolved[key] = item["status"]
+
+    # 同じ出所が別の枝に現れるとき、枝の数を独立した裏付けの数としない。
+    branches = defaultdict(list)
+    for key in sorted(items[target].get("uses", [])):
+        for origin in origins[key]:
+            branches[origin].append(key)
+    return {"case": doc["case"], "target": target,
+            "links": dict(sorted(links.items())),
+            "sources_by_origin": {k: sorted(v) for k, v in sorted(sources.items())},
+            "shared_branches": {k: v for k, v in sorted(branches.items()) if len(v) > 1},
+            "unresolved": dict(sorted(unresolved.items())),
+            "warnings": [w for w in warnings if w["id"] in links],
+            "meaning": "not_evaluated"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -222,6 +260,9 @@ def main():
     drop = sub.add_parser("without", help="一つの由来を除いたときに残る根拠")
     drop.add_argument("file")
     drop.add_argument("origin")
+    back = sub.add_parser("trace", help="一つの項目から原資料・未解決の判断を逆にたどる")
+    back.add_argument("file")
+    back.add_argument("item")
     args = parser.parse_args()
     try:
         current = load(args.file)
@@ -229,6 +270,8 @@ def main():
             result = compare(current, load(args.after))
         elif args.command == "without":
             result = without(current, args.origin)
+        elif args.command == "trace":
+            result = trace(current, args.item)
         else:
             result = report(current)
     except Invalid as error:

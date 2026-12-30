@@ -8,6 +8,7 @@
 
 ```sh
 python -B scripts/check_probe.py check examples/before.json
+python -B scripts/check_probe.py trace examples/before.json P1
 python -B scripts/check_probe.py without examples/before.json meeting-04
 python -B scripts/check_probe.py diff examples/before.json examples/after.json
 ```
@@ -15,6 +16,7 @@ python -B scripts/check_probe.py diff examples/before.json examples/after.json
 | 調べる問い | 例で確かめること |
 |---|---|
 | 同じ発言を二重に数えていないか | check では H1 が参照する面談 M1 と転記 T1 の由来が一つ。shared_origin に meeting-04 が出る |
+| 二つの仮説に別々の裏付けがあるか | trace で P1 から戻ると H1 と H2 はどちらも同じ面談に行き着く。S1 は仕様に由来する。別解があることと、独立した回答があることを区別する |
 | 面談が使えなくなったらどうなるか | without は M1 と T1 の両方を外す。H1 と H2 の残る由来は空。D1 には別の回答が残る。これだけで D1 を維持できるかは文脈を読む |
 | 訂正でどこを見直すか | diff の review は D1、F1、K1、Q2。K1 の参照先が D1 から F1 に変わったことを before と after の両方で追える。本社の O3 と K2 は影響経路の外 |
 
@@ -47,6 +49,14 @@ UTF-8 の JSON に、案件を識別する case、原資料を区別する sourc
 この記録は原資料の保存庫ではない。必要な許可がある場合だけ、業務に必要な抜粋を手元に置く。案件データを公開用の例に混ぜない。比較には訂正前後のファイルをそれぞれ残す。同じ ID を別の出来事に付け替えない。
 
 ## 結果の読み方
+
+### 一つの項目から出典へ戻る
+
+`trace` に渡すのは項目 ID。links を対象から一段ずつたどる。末端の資料 ID は sources_by_origin で由来ごとにまとめている。shared_branches は対象の直下のどの枝が同じ由来を使うかを示す。共有には、同じ仕様を前提にした正当な比較も含まれる。引用部分の意味や独立性は原資料に戻って読む。
+
+unresolved は経路上に記録された open と conflict の判断、warnings は経路にある項目の警告に限る。訂正後の D1 は未解決でも、K1 は訂正後の回答を直接参照するので、K1 から D1 は見えない。空でも案件全体が決着したとは言えない。出力に本文や氏名欄は含めない。識別子自体にも個人情報を使わない。
+
+### 資料全体と変更の影響を見る
 
 - **check**　structure が ok なら記載形式、引用の存在と参照の整合を確認できた。warnings の shared_origin は同じ由来の複数資料を示す。no_new_origin は未確認以外の判断で、直接参照した回答・観測がすべて仮説と同じ由来の場合に出る。別の仕様を加えてもこの警告は消えない。新しい由来があっても、独立した裏付けかは内容を読む。
 - **without**　指定した origin に属する資料をまとめて外し、そこからたどれる各項目の直接の経路 paths と残る由来 remaining_origins を示す。根拠の代替可能性や仮説の真偽までは決められない。ファイル自体は変えない。

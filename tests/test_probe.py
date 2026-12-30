@@ -34,7 +34,8 @@ class ProbeTest(unittest.TestCase):
 
     def test_commands_leave_inputs_intact(self):
         before = [p.read_bytes() for p in (OLD, NEW)]
-        for args in (("check", OLD), ("without", OLD, "meeting-04"), ("diff", OLD, NEW)):
+        for args in (("check", OLD), ("without", OLD, "meeting-04"), ("diff", OLD, NEW),
+                     ("trace", NEW, "D1")):
             with self.subTest(command=args[0]):
                 result = self.run_cli(*args)
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -165,6 +166,49 @@ class ProbeTest(unittest.TestCase):
         with self.assertRaises(probe.Invalid):
             probe.compare(probe.load(OLD), probe.validate(self.doc))
 
+    def test_trace_limits_review_to_one_branch(self):
+        prior = probe.trace(probe.load(OLD), "K1")
+        now = probe.trace(probe.load(NEW), "K1")
+        self.assertEqual(prior["links"]["K1"], ["D1", "S1"])
+        self.assertEqual(now["links"], {"K1": ["F1", "S1"], "F1": ["A1"], "S1": ["R1"]})
+        self.assertNotIn("L1", str(prior))
+        self.assertEqual(now["warnings"], [])
+
+    def test_trace_shared_origin_and_reconvergence(self):
+        result = probe.trace(probe.validate(self.doc), "P1")
+        self.assertEqual(result["shared_branches"], {"meeting-04": ["H1", "H2"]})
+        self.assertEqual(result["sources_by_origin"]["meeting-04"], ["M1", "T1"])
+        self.assertIn("O1", result["links"]["H1"])
+        self.assertIn("O1", result["links"]["H2"])
+        self.assertEqual(result["links"]["O1"], ["M1"])
+
+    def test_trace_same_source_twice_is_one_origin(self):
+        self.items["O2"] = deepcopy(self.items["O1"])
+        result = probe.trace(probe.validate(self.doc), "H1")
+        self.assertEqual(result["sources_by_origin"], {"meeting-04": ["M1"]})
+        self.assertEqual(result["shared_branches"], {"meeting-04": ["O1", "O2"]})
+
+    def test_trace_keeps_unresolved_judgements_local(self):
+        self.items["D1"]["status"] = "conflict"
+        self.assertEqual(probe.trace(probe.validate(self.doc), "K1")["unresolved"], {"D1": "conflict"})
+        self.assertEqual(probe.trace(probe.load(NEW), "D1")["unresolved"], {"D1": "open"})
+        self.assertEqual(probe.trace(probe.load(NEW), "K1")["unresolved"], {})
+
+    def test_trace_fact_and_no_raw_content(self):
+        result = self.run_cli("trace", OLD, "O1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["links"], {"O1": ["M1"]})
+        self.assertEqual(data["shared_branches"], {})
+        self.assertNotIn(self.sources["M1"]["by"], str(data))
+        self.assertNotIn(self.items["O1"]["quote"], str(data))
+
+    def test_trace_requires_item_not_source_or_arbitrary_text(self):
+        for target in ("M1", "missing", "PRIVATE-TEXT"):
+            result = self.run_cli("trace", OLD, target)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn(target, result.stderr)
+
     def test_long_chain_does_not_need_recursion(self):
         parent = "K1"
         for i in range(1200):
@@ -173,6 +217,7 @@ class ProbeTest(unittest.TestCase):
             parent = key
         result = probe.without(probe.validate(self.doc), "reply-05")
         self.assertIn("q1199", result["paths"])
+        self.assertEqual(probe.trace(probe.validate(self.doc), parent)["links"]["O1"], ["M1"])
 
 
 if __name__ == "__main__":

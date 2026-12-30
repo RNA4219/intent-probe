@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intent Probe｜顧客の意図を確かめる手順と出典</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#182f36;font:16px/1.85 system-ui,"Yu Gothic",sans-serif;overflow-wrap:anywhere}main,header,footer{max-width:52rem;margin:auto;padding:0 1.25rem}header{padding-top:2.6rem}h1,h2,h3,p{margin:.7rem 0}h1{font:700 clamp(1.8rem,4vw,2.65rem)/1.4 serif;letter-spacing:.02em}h2{font-size:1.45rem;border-top:3px solid #194349;padding-top:1.3rem}h3{font-size:1.05rem;margin-top:2rem}a,summary{color:#005e60;text-underline-offset:.22em}a:hover,summary:hover{color:#964024}a:focus-visible,summary:focus-visible{outline:3px solid #bd5519;outline-offset:3px}.label,.row{letter-spacing:.06em;font-size:.89rem;font-weight:700}b,.label{color:#934020}.row{display:flex;gap:1rem;align-items:baseline}code,q,.src{font: .91rem/1.65 Consolas,monospace}nav{display:grid;gap:.5rem;margin:1.6rem 0}nav a{display:flex;justify-content:space-between;gap:.5rem;padding:.55rem .9rem;background:#e1ece6}small{white-space:nowrap}section{margin-top:3rem}article{padding:1.1rem clamp(.9rem,4vw,1.6rem);background:white;border:1px solid #d4dfd8;margin:.75rem 0;border-radius:7px}article:target{border-color:#934020}.instruction{font-size:1.1rem;font-weight:650}strong{font-size:.9rem;color:#46575a}details{border-top:1px solid #d6deda;padding-top:.65rem;margin-top:.9rem}summary{cursor:pointer;font-weight:600}.src,.back{display:block;margin:.7rem 0}.back{text-align:right}footer{padding-bottom:4rem}footer p{font-size:.92rem}@media print{article{break-inside:avoid}.back,nav{display:none}}
+</style>
+</head>
+<body id="top">
+<header>
+<div class="label">INTENT PROBE　/　SANKAI</div>
+<h1>顧客の意図を確かめる手順と出典</h1>
+<p>「完了」と出たのに、次の人が手で直している。どこを調べると、本人が本当に終えたかった仕事が分かるでしょうか。</p>
+<p>Tenstorrent の公開リポジトリにある80か所のスキル定義を照合しました。本文の重複15組をまとめた65種類から、判断に使う手順を82件に整理しています。今、判断に迷っている箇所から読んでください。</p>
+<nav aria-label="判断別の目次"><a href="#handoff">引継ぎで何を残すか <small>19件</small></a><a href="#outcomes">完了をどこで確かめるか <small>19件</small></a><a href="#diagnosis">なぜこの一件だけ困ったか <small>17件</small></a><a href="#measurement">改善の数字をどう読むか <small>10件</small></a><a href="#challenge">指摘はどこまで成り立つか <small>17件</small></a></nav>
+<p>各項目の冒頭は Intent Probe での使い方です。続く日本語の要旨と条件を読み、必要なときだけ根拠を開くと、短い原文と固定した版の該当行へ進めます。同じ本文の掲載先は併記しました。見出しは同梱の手順書に移動します。</p>
+<p>対象は許可された記録の読み取りです。元の装置操作、試験実行、外部への照会、インストール、書込みや承認の権限は引き継ぎません。機種別の数値や実行条件は顧客の受入条件に置き換えられません。</p>
+</header>
+<main>
+<section id="handoff"><h2>引継ぎで何を残すか</h2>
+<h3><a href="../skills/intent-probe/references/handoff.md#%E3%81%A9%E3%81%93%E3%81%8B%E3%82%89%E5%86%8D%E9%96%8B%E3%81%99%E3%82%8B%E3%81%8B">どこから再開するか</a></h3>
+<article id="r01"><div class="row"><b>01</b><code>buddy</code></div>
+<p class="instruction">依頼者が決めたいことを一文にし、既に終わった工程を除いて読む手順を選ぶ。</p>
+<p><strong>原手順の要旨</strong>　対象の開発リポジトリでは、応答前に該当手順を確認する。入手できない手順を推測で代用しない。該当なしなら通常の作業に戻る。</p>
+<p><strong>残す条件と限界</strong>　手順の取り違えを防ぐ。常時起動の条件は元の開発環境固有で、ここでは明示的な依頼の範囲を保つ。</p>
+<details><summary>根拠 01 を読む</summary><p>原文の一部　<q lang="en">Invoke the matching skill BEFORE any response or action.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/buddy/SKILL.md#L14">plugins/tt-buddy/skills/buddy/SKILL.md（14行目）</a></details></article>
+<article id="r02"><div class="row"><b>02</b><code>skill-creator</code></div>
+<p class="instruction">今回決めたいことと判断が変わる条件を絞る。複数の問題が混在する場合は先に決める一点を選ぶ。</p>
+<p><strong>原手順の要旨</strong>　目的、発動条件、入出力、依存、未解決点を整理し、重複と終了条件の不足を確かめる。元のスキル作成には事前承認が要る。</p>
+<p><strong>残す条件と限界</strong>　相談と決定の境を保つ。制作の承認手続を通常の聞き取りに課さない。</p>
+<details><summary>根拠 02 を読む</summary><p>原文の一部　<q lang="en">Scope creep</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/skill-creator/SKILL.md#L64">plugins/tt-buddy/skills/skill-creator/SKILL.md（64行目）</a></details></article>
+<article id="r03"><div class="row"><b>03</b><code>discover</code></div>
+<p class="instruction">依頼内容、受付、適用、結果のどの組合せを比較できたかを示す。</p>
+<p><strong>原手順の要旨</strong>　実測と仕様を比べる項目には両方の値と判断を記す。不明な箇所は理由とともに残す。</p>
+<p><strong>残す条件と限界</strong>　根拠の片側だけで不一致としない。環境固有の取得コマンドは不要。</p>
+<details><summary>根拠 03 を読む</summary><p>原文の一部　<q lang="en">state both sides and the verdict</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/discover/SKILL.md#L73">plugins/tt-serve-model/skills/discover/SKILL.md（73行目）</a></details></article>
+<article id="r04"><div class="row"><b>04</b><code>launch</code></div>
+<p class="instruction">指定した値と実際の適用値を同じ一件で照合する。完了後の業務結果は別の根拠で読む。</p>
+<p><strong>原手順の要旨</strong>　開始後は選択時の記録を期待値に使い、一度取得した状態と突き合わせる。応答後の確認は次の手順へ渡す。</p>
+<p><strong>残す条件と限界</strong>　予定と実行中の設定を分ける。処理を起動する命令は含めない。</p>
+<details><summary>根拠 04 を読む</summary><p>原文の一部　<q lang="en">captured entry</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/launch/SKILL.md#L42">plugins/tt-serve-model/skills/launch/SKILL.md（42行目）</a></details></article>
+<article id="r05"><div class="row"><b>05</b><code>verify</code></div>
+<p class="instruction">完了記録と受け手の結果を照らす。受領を確認できても手元で必要な控えが残ったかは分ける。</p>
+<p><strong>原手順の要旨</strong>　応答可能になった後、期待する対象、値、構造と実際の結果を照合する。状態を変更する要求は送らない。</p>
+<p><strong>残す条件と限界</strong>　応答の存在から内容の正しさを導けない。サービス固有の試験は対象外。</p>
+<details><summary>根拠 05 を読む</summary><p>原文の一部　<q lang="en">A check that &quot;answers&quot; is not the same as a check that &quot;passes&quot;</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/verify/SKILL.md#L87">plugins/tt-serve-model/skills/verify/SKILL.md（87行目）</a></details></article>
+<article id="r06"><div class="row"><b>06</b><code>tt-skills-finder</code></div>
+<p class="instruction">既存資料で決着した問いは省く。利用者が選んでいない連絡や操作を始めない。</p>
+<p><strong>原手順の要旨</strong>　対象作業に役立つ最小限の候補を選び、多くても三つに絞る。適合しなければ勧めず、推薦だけで導入や起動をしない。</p>
+<p><strong>残す条件と限界</strong>　候補の選択と実行許可を切り分ける。推薦件数を質問のノルマにしない。</p>
+<details><summary>根拠 06 を読む</summary><p>原文の一部　<q lang="en">without forcing a recommendation</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-skills/skills/tt-skills-finder/SKILL.md#L19">plugins/tt-skills/skills/tt-skills-finder/SKILL.md（19行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/handoff.md#%E5%90%8C%E3%81%98%E4%B8%80%E4%BB%B6%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B">同じ一件を見ているか</a></h3>
+<article id="r07"><div class="row"><b>07</b><code>learn</code></div>
+<p class="instruction">閲覧できない資料と、読めたが該当なしの資料を分け、どの結論だけが保留かを示す。</p>
+<p><strong>原手順の要旨</strong>　手元の検索と補助資料による調査がともに失敗した場合も、試したことと不足を残して報告する。</p>
+<p><strong>残す条件と限界</strong>　分からない状態を再現できる。外部への照会や保存は別途の権限を要する。</p>
+<details><summary>根拠 07 を読む</summary><p>原文の一部　<q lang="en">Local search and deepwiki both fail</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/learn/SKILL.md#L76">plugins/tt-buddy/skills/learn/SKILL.md（76行目）</a></details></article>
+<article id="r08"><div class="row"><b>08</b><code>run</code></div>
+<p class="instruction">操作の受付と、実際にその設定を使う処理を分け、別経路への切替がなかったかを見る。</p>
+<p><strong>原手順の要旨</strong>　対象環境と所定の手順を調べ、装置を使う処理とホスト内の処理を分ける。装置の作業は指定の経路だけを使う。</p>
+<p><strong>残す条件と限界</strong>　結果と経路の対応を保つ。装置への実行権限は移さない。</p>
+<details><summary>根拠 08 を読む</summary><p>原文の一部　<q lang="en">Route &amp; execute</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/run/SKILL.md#L41">plugins/tt-buddy/skills/run/SKILL.md（41行目）</a></details></article>
+<article id="r09"><div class="row"><b>09</b><code>discover</code></div>
+<p class="instruction">同一時点の一覧を使って複数の事実を対応づけ、適用しない手順と取得できない証拠を分ける。</p>
+<p><strong>原手順の要旨</strong>　装置があるときは一度取得した状態を質問間で共有し、ない場合は対象外の項目を明示して残りを調べる。変更は加えない。</p>
+<p><strong>残す条件と限界</strong>　別時点の数値を混ぜない。装置の有無で決める判定表は持ち込まない。</p>
+<details><summary>根拠 09 を読む</summary><p>原文の一部　<q lang="en">NEVER re-run tt-smi per question.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/discover/SKILL.md#L50">plugins/tt-serve-model/skills/discover/SKILL.md（50行目）</a></details></article>
+<article id="r10"><div class="row"><b>10</b><code>launch</code></div>
+<p class="instruction">同じ規程の転記と原本を分け、現場で実際に取られた対応を別に残す。</p>
+<p><strong>原手順の要旨</strong>　手順に埋め込まれた説明と保守されている共通資料に食い違いがあれば、明記された範囲で共通資料を優先する。</p>
+<p><strong>残す条件と限界</strong>　正本の指定が効くのは該当する記述だけ。権限が不明な場合の優先順位は決めない。</p>
+<details><summary>根拠 10 を読む</summary><p>原文の一部　<q lang="en">the shared file is the current one</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/launch/SKILL.md#L119">plugins/tt-serve-model/skills/launch/SKILL.md（119行目）</a></details></article>
+<article id="r11"><div class="row"><b>11</b><code>retrieve</code></div>
+<p class="instruction">複数の配信経路が同じ相手に届き得るときは、今回どれが使われたかを記録で確かめる。</p>
+<p><strong>原手順の要旨</strong>　仕様経由と配布物経由の経路を区別し、両方に該当すれば双方を調べる。別途指定がない限り取得操作に進まない。</p>
+<p><strong>残す条件と限界</strong>　一経路の不成立を全体の不成立に広げない。配布方式は元の環境固有。</p>
+<details><summary>根拠 11 を読む</summary><p>原文の一部　<q lang="en">Both may apply; run both.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/retrieve/SKILL.md#L71">plugins/tt-serve-model/skills/retrieve/SKILL.md（71行目）</a></details></article>
+<article id="r12"><div class="row"><b>12</b><code>verify</code></div>
+<p class="instruction">再送やまとめ処理では対象と結果の対応を先に確認し、対応が取れなければその一件の判断を止める。</p>
+<p><strong>原手順の要旨</strong>　検証の要求は一件ずつ結果と対応させる。該当する構成だけに固有の検証を行い、必要な失敗について原因を調べる。</p>
+<p><strong>残す条件と限界</strong>　別の応答の取り違えを防ぐ。調査のための試験実行はしない。</p>
+<details><summary>根拠 12 を読む</summary><p>原文の一部　<q lang="en">one at a time</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/verify/SKILL.md#L69">plugins/tt-serve-model/skills/verify/SKILL.md（69行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/handoff.md#%E5%BE%85%E3%81%A1%E6%99%82%E9%96%93%E3%81%A8%E4%BB%A3%E6%9B%BF%E7%B5%8C%E8%B7%AF%E3%82%92%E8%BF%BD%E3%81%86">待ち時間と代替経路を追う</a></h3>
+<article id="r13"><div class="row"><b>13</b><code>run</code></div>
+<p class="instruction">対象の一件について通常時間と最後に進んだ地点を示す。記録が足りない場合は停止の断定を避ける。</p>
+<p><strong>原手順の要旨</strong>　同じ条件での所要時間の履歴と進行の痕跡を両方見る。初回の準備中に進行が続いている処理を停止しない。</p>
+<p><strong>残す条件と限界</strong>　待ちと停止を区別する。装置の制限時間や復旧操作は業務の基準にならない。</p>
+<details><summary>根拠 13 を読む</summary><p>原文の一部　<q lang="en">past the job-timeout envelope</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/run/SKILL.md#L57">plugins/tt-buddy/skills/run/SKILL.md（57行目）</a></details></article>
+<article id="r14"><div class="row"><b>14</b><code>launch</code></div>
+<p class="instruction">途中経過を基に現在地を示し、代替経路と他業務への影響を変更前の記録から調べる。</p>
+<p><strong>原手順の要旨</strong>　既知の特徴と一致しない失敗は未分類とし、部分的な記録から原因を決めない。秘密の値は出さない。</p>
+<p><strong>残す条件と限界</strong>　症状の説明と原因を区別する。生ログを回答に転載する運用は採用しない。</p>
+<details><summary>根拠 14 を読む</summary><p>原文の一部　<q lang="en">NEVER guess a failure class</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/launch/SKILL.md#L88">plugins/tt-serve-model/skills/launch/SKILL.md（88行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/handoff.md#%E5%89%8D%E3%81%AE%E5%88%A4%E6%96%AD%E3%82%92%E5%86%8D%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B">前の判断を再利用する</a></h3>
+<article id="r15"><div class="row"><b>15</b><code>buddy</code></div>
+<p class="instruction">次の担当が確かめる一点とその根拠を示し、返答が来るまでは保留にする。</p>
+<p><strong>原手順の要旨</strong>　別の手順の出力を待ち、指定された場合に結果を記録する。手順固有の要件と利用者の指示を確認する。</p>
+<p><strong>残す条件と限界</strong>　まだ得ていない結果を次の判断に使わない。リポジトリの命名・コミット作法は持ち込まない。</p>
+<details><summary>根拠 15 を読む</summary><p>原文の一部　<q lang="en">Wait for its output</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/buddy/SKILL.md#L85">plugins/tt-buddy/skills/buddy/SKILL.md（85行目）</a></details></article>
+<article id="r16"><div class="row"><b>16</b><code>learn</code></div>
+<p class="instruction">版、対象期間、訂正の有無、適用先を比較し、変動箇所だけを原資料で読み直す。</p>
+<p><strong>原手順の要旨</strong>　対象リポジトリと版が一致し、未確定の変更がなく、更新指示がない場合に限り既存の調査記録を再利用する。</p>
+<p><strong>残す条件と限界</strong>　調べ直す必要があるかを決める。業務では同じ版でも適用先が変わる。</p>
+<details><summary>根拠 16 を読む</summary><p>原文の一部　<q lang="en">equals current repo and HEAD</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/learn/SKILL.md#L68">plugins/tt-buddy/skills/learn/SKILL.md（68行目）</a></details></article>
+<article id="r17"><div class="row"><b>17</b><code>note</code></div>
+<p class="instruction">引継ぎには対象、原資料の識別子、旧判断、訂正の理由、次の確認を含める。保存依頼がなければ会話に留める。</p>
+<p><strong>原手順の要旨</strong>　出来事を主題に紐づけ、所定の記録手順で履歴に追加し、記録場所と改訂の識別子を返す。</p>
+<p><strong>残す条件と限界</strong>　変更理由を後から検討できる。元の記録先や書込み命令は使わない。</p>
+<details><summary>根拠 17 を読む</summary><p>原文の一部　<q lang="en">Write entry</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/note/SKILL.md#L34">plugins/tt-buddy/skills/note/SKILL.md（34行目）</a></details></article>
+<article id="r18"><div class="row"><b>18</b><code>skill-creator</code></div>
+<p class="instruction">変更される事実は出典と結び、古い要約の文言を今回の正本にしない。</p>
+<p><strong>原手順の要旨</strong>　同じ規則を複数箇所に複製せず、必要な時に到達できる参照にする。修正時も重複と動作を点検する。</p>
+<p><strong>残す条件と限界</strong>　同じ根拠が異なる結論に変わるのを防ぐ。原著のファイル長は独自の規約。</p>
+<details><summary>根拠 18 を読む</summary><p>原文の一部　<q lang="en">Each lives in exactly one file.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-buddy/skills/skill-creator/SKILL.md#L99">plugins/tt-buddy/skills/skill-creator/SKILL.md（99行目）</a></details></article>
+<article id="r19"><div class="row"><b>19</b><code>retrieve</code></div>
+<p class="instruction">改訂の対象、適用日、当該箇所の変更内容を確認する。版名しか分からなければ包含は保留する。</p>
+<p><strong>原手順の要旨</strong>　変更の包含は版名で推定せず、改訂間の関係を示す指定の比較結果で確かめる。</p>
+<p><strong>残す条件と限界</strong>　似た名前や版の順序だけで同一視しない。業務記録自体にはその比較機構がない場合がある。</p>
+<details><summary>根拠 19 を読む</summary><p>原文の一部　<q lang="en">Version strings never decide it.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-serve-model/skills/retrieve/SKILL.md#L92">plugins/tt-serve-model/skills/retrieve/SKILL.md（92行目）</a></details></article>
+<a class="back" href="#top">目次へ戻る ↑</a></section>
+<section id="outcomes"><h2>完了をどこで確かめるか</h2>
+<h3><a href="../skills/intent-probe/references/outcomes.md#%E7%B4%84%E6%9D%9F%E3%81%97%E3%81%9F%E7%AF%84%E5%9B%B2%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B">約束した範囲を決める</a></h3>
+<article id="r20"><div class="row"><b>20</b><code>start-bringup</code></div>
+<p class="instruction">依頼時と訂正後の対象を区別し、明示された範囲内で確認したことだけを返す。</p>
+<p><strong>原手順の要旨</strong>　依頼の変更点を毎回示し、実行前に設定、追記、対象の版や作業場所を提示して確認を得る。予算に達したら新しい作業を始めない。</p>
+<p><strong>残す条件と限界</strong>　変更された前提を共有するための手順。元の実行確認を分析だけの相談の開始条件にしない。</p>
+<details><summary>根拠 20 を読む</summary><p>原文の一部　<q lang="en">keeping their intent</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/start-bringup/SKILL.md#L45">plugins/tt-metal-qb2-model-bringup/skills/start-bringup/SKILL.md（45行目）</a></details></article>
+<article id="r21"><div class="row"><b>21</b><code>model-bringup</code></div>
+<p class="instruction">明示的な対象外と、対象だが記録がない部門を区別する。</p>
+<p><strong>原手順の要旨</strong>　許可された機器が一つの場合は複数機器の二工程を省いたと記録し、単体で最適化した実装から全体の工程へ進む。</p>
+<p><strong>残す条件と限界</strong>　前提で不要になった工程と未完了は異なる。元の工程数を分析の必須段階にしない。</p>
+<details><summary>根拠 21 を読む</summary><p>原文の一部　<q lang="en">authorized hardware is one chip</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/model-bringup/SKILL.md#L106">plugins/tt-model-bringup/skills/model-bringup/SKILL.md（106行目）</a></details></article>
+<article id="r22"><div class="row"><b>22</b><code>model-classification</code></div>
+<p class="instruction">本社の事例だけで支店を対象に含めたり外したりせず、約束と観測を分ける。</p>
+<p><strong>原手順の要旨</strong>　許可された資料から対象の入出力と状態を特定し、特定の構成だけか複数構成かを明示する。手元にある重みから対象範囲を推定しない。</p>
+<p><strong>残す条件と限界</strong>　入手できた事例は約束した範囲と一致するとは限らない。元のモデル分類は不要。</p>
+<details><summary>根拠 22 を読む</summary><p>原文の一部　<q lang="en">Never infer configuration scope from available checkpoints.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/model-classification/SKILL.md#L36">plugins/tt-model-bringup/skills/model-classification/SKILL.md（36行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/outcomes.md#%E5%8F%97%E3%81%91%E6%B8%A1%E3%81%97%E3%82%92%E5%BE%A9%E5%85%83%E3%81%99%E3%82%8B">受け渡しを復元する</a></h3>
+<article id="r23"><div class="row"><b>23</b><code>model-contract</code></div>
+<p class="instruction">変更を受理した記録と、次の担当が実際に使った版を照合する。</p>
+<p><strong>原手順の要旨</strong>　固定した版の仕様を読み、受理段階で省略できても実行時に参照する機能情報はクラスと実体の両方にそろえる。</p>
+<p><strong>残す条件と限界</strong>　入口での受理と後工程での利用では必要な情報が違う。具体的な情報名は元の接続仕様に依存する。</p>
+<details><summary>根拠 23 を読む</summary><p>原文の一部　<q lang="en">on the adapter class and on the instance</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/model-contract/SKILL.md#L20">plugins/tt-metal-qb2-model-bringup/skills/model-contract/SKILL.md（20行目）</a></details></article>
+<article id="r24"><div class="row"><b>24</b><code>full-model</code></div>
+<p class="instruction">疑わしい受け渡しだけを一件で調べ、元の経路で最後の受け手まで戻って確かめる。</p>
+<p><strong>原手順の要旨</strong>　全体で高コストの失敗が続いたら、実際の形状や接続を保つ小さい例で場所を絞り、全層の実行に戻って確かめる。</p>
+<p><strong>残す条件と限界</strong>　縮小例は原因の位置を示せても、全体の成立を証明しない。層の種類は元のモデルに依存する。</p>
+<details><summary>根拠 24 を読む</summary><p>原文の一部　<q lang="en">Do not use repeated full-stack model runs</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/full-model/SKILL.md#L82">plugins/tt-model-bringup/skills/full-model/SKILL.md（82行目）</a></details></article>
+<article id="r25"><div class="row"><b>25</b><code>graph-fusing</code></div>
+<p class="instruction">一括化で省ける操作と、消えてはいけない承認や宛先除外の扱いを突き合わせる。</p>
+<p><strong>原手順の要旨</strong>　統合前後を機器上で比べ、従来の一致基準と適用される下限規則を守り、重大な低下がなく対象の処理が速くなった場合に限って残す。</p>
+<p><strong>残す条件と限界</strong>　手順を減らすと途中の保証も失い得る。元の数値や演算は転用しない。</p>
+<details><summary>根拠 25 を読む</summary><p>原文の一部　<q lang="en">equivalence test (unfused vs fused)</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/graph-fusing/SKILL.md#L33">plugins/tt-model-bringup/skills/graph-fusing/SKILL.md（33行目）</a></details></article>
+<article id="r26"><div class="row"><b>26</b><code>multichip</code></div>
+<p class="instruction">一人で通した同条件の記録と分担時の記録を比べ、分配と合流で予約の対応が保たれるか見る。</p>
+<p><strong>原手順の要旨</strong>　複数機器での出力を先に単体の基準と比べ、一致の余裕が小さければ処理の各境目に分けて照合する。</p>
+<p><strong>残す条件と限界</strong>　同時に比較元も替えると分割による差を特定できない。計算機の分割法は転用しない。</p>
+<details><summary>根拠 26 を読む</summary><p>原文の一部　<q lang="en">Compare multi-chip output to the single-chip TTNN baseline first.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/multichip/SKILL.md#L183">plugins/tt-model-bringup/skills/multichip/SKILL.md（183行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/outcomes.md#%E8%A6%8B%E5%88%86%E3%81%91%E3%82%89%E3%82%8C%E3%82%8B%E5%AF%BE%E7%85%A7%E3%82%92%E7%BD%AE%E3%81%8F">見分けられる対照を置く</a></h3>
+<article id="r27"><div class="row"><b>27</b><code>functional-vision</code></div>
+<p class="instruction">両者の入力元を別資料で確認し、記録の一致、解釈の一致、当日の目的の達成を分ける。</p>
+<p><strong>原手順の要旨</strong>　基準出力を作る前に入力規約を独立に確定し、宣言した構成ごとに実際の標本で基準側と移植側の出力、課題の成績を調べる。</p>
+<p><strong>残す条件と限界</strong>　同じ誤った前処理を通れば、両者が一致しても課題には失敗する。標本や閾値は対象固有。</p>
+<details><summary>根拠 27 を読む</summary><p>原文の一部　<q lang="en">establish the input convention independently</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/functional-vision/SKILL.md#L26">plugins/tt-model-bringup/skills/functional-vision/SKILL.md（26行目）</a></details></article>
+<article id="r28"><div class="row"><b>28</b><code>tt-enable-tracing</code></div>
+<p class="instruction">結果を変えるはずの会場を一つだけ変え、旧会場の案内なら不一致を見抜けるか考える。</p>
+<p><strong>原手順の要旨</strong>　同じ参照で記録前後の正しさと反復の安定性を調べ、更新した入力に応じて再生結果も変わる証拠を残す。</p>
+<p><strong>残す条件と限界</strong>　同じ値を繰り返すだけでは古い入力を使い続けた可能性が残る。記録装置の設定は扱わない。</p>
+<details><summary>根拠 28 を読む</summary><p>原文の一部　<q lang="en">proving outputs change</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/tt-enable-tracing/SKILL.md#L265">plugins/tt-model-bringup/skills/tt-enable-tracing/SKILL.md（265行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/outcomes.md#%E4%B8%AD%E6%96%AD%E3%82%84%E6%B7%B7%E5%9C%A8%E3%81%A7%E5%A4%89%E3%82%8F%E3%82%8B%E6%9D%A1%E4%BB%B6%E3%82%92%E8%BF%BD%E3%81%86">中断や混在で変わる条件を追う</a></h3>
+<article id="r29"><div class="row"><b>29</b><code>served-check</code></div>
+<p class="instruction">後から来た別件が先に完了した履歴で、最初の依頼と宛先の対応をたどる。</p>
+<p><strong>原手順の要旨</strong>　結果が同時処理の組に依存しない設定で、到着と完了をずらした長い要求を実際の配信経路に通し、単独実行や承認済みの版と比べる。</p>
+<p><strong>残す条件と限界</strong>　単独では表れない割り込みの影響がある。業務上、順序で結果が変わる場合は一致を前提にしない。</p>
+<details><summary>根拠 29 を読む</summary><p>原文の一部　<q lang="en">staggered arrivals and finishes</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/served-check/SKILL.md#L13">plugins/tt-metal-qb2-model-bringup/skills/served-check/SKILL.md（13行目）</a></details></article>
+<article id="r30"><div class="row"><b>30</b><code>ttnn-traps</code></div>
+<p class="instruction">同じ変更後の下書き再開と新規開始を比べ、保存時と送付時のどちらが正本なのかを調べる。</p>
+<p><strong>原手順の要旨</strong>　再開時や境界にそろわない処理が新規実行と食い違うとき、現行版で条件を確認し、精度や注意機構の設定変更後に再度比べる。</p>
+<p><strong>残す条件と限界</strong>　特定の機器での既知の症状は原因の断定には使えない。再開と新規の切り分けを取り出す。</p>
+<details><summary>根拠 30 を読む</summary><p>原文の一部　<q lang="en">Resumed or unaligned prefill differs from a fresh one.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/ttnn-traps/SKILL.md#L22">plugins/tt-metal-qb2-model-bringup/skills/ttnn-traps/SKILL.md（22行目）</a></details></article>
+<article id="r31"><div class="row"><b>31</b><code>vllm-serving</code></div>
+<p class="instruction">前半でだけ伝えた案内不要者を選び、前半なしでは判別できないかを調べる。</p>
+<p><strong>原手順の要旨</strong>　接続先の版で再利用が有効か記録を読み、続きからの結果を最初からの処理と比べる。前半を欠いた場合は差が出ることも確かめる。</p>
+<p><strong>残す条件と限界</strong>　前半がなくても同じ答えになる入力では引き継ぎを証明できない。機能の利用可否は元の版に依存する。</p>
+<details><summary>根拠 31 を読む</summary><p>原文の一部　<q lang="en">continuation or a preemption resume</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/vllm-serving/SKILL.md#L46">plugins/tt-metal-qb2-model-bringup/skills/vllm-serving/SKILL.md（46行目）</a></details></article>
+<article id="r32"><div class="row"><b>32</b><code>functional-decoder</code></div>
+<p class="instruction">ページの境目と端数の人を選び、総数が一致しても本人ごとの重複や欠落を見る。</p>
+<p><strong>原手順の要旨</strong>　再開位置を区切りの前後や末尾に置き、全出力の相関に隠れる差を層が付け加えた分に絞って行別に比べる。</p>
+<p><strong>残す条件と限界</strong>　変えずに通る成分が多いと寄与が埋もれる。機器の区切り幅は一般化しない。</p>
+<details><summary>根拠 32 を読む</summary><p>原文の一部　<q lang="en">Test explicit continuation</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/functional-decoder/SKILL.md#L68">plugins/tt-model-bringup/skills/functional-decoder/SKILL.md（68行目）</a></details></article>
+<article id="r33"><div class="row"><b>33</b><code>vllm-integration</code></div>
+<p class="instruction">東館、西館、再び東館と切り替えた履歴と各回を新規に始めた例から、前の値が残る条件を絞る。</p>
+<p><strong>原手順の要旨</strong>　同じ稼働中の配信環境で既知の要求を通し、初めての有効な形状を挟んで元の要求を繰り返す。単発の成功から資源の安定まで推定しない。</p>
+<p><strong>残す条件と限界</strong>　前後の状態によってだけ生じる差を見つけられる。稼働環境を操作する指示ではない。</p>
+<details><summary>根拠 33 を読む</summary><p>原文の一部　<q lang="en">submit a previously unseen valid shape</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/vllm-integration/SKILL.md#L144">plugins/tt-model-bringup/skills/vllm-integration/SKILL.md（144行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/outcomes.md#%E4%B8%8D%E4%B8%80%E8%87%B4%E3%81%AE%E8%A1%8C%E3%81%8D%E5%85%88%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B">不一致の行き先を決める</a></h3>
+<article id="r34"><div class="row"><b>34</b><code>vllm-serving</code></div>
+<p class="instruction">新しい手順で成功したという報告を、旧経路や手作業に戻った記録と区別する。</p>
+<p><strong>原手順の要旨</strong>　既定の実装が選ばれ得る構成では、指定した実装への切替が処理側にも反映されたことをログで確かめる。</p>
+<p><strong>残す条件と限界</strong>　設定した名前だけでは実際の経路は分からない。製品固有の切替機構は扱わない。</p>
+<details><summary>根拠 34 を読む</summary><p>原文の一部　<q lang="en">unless the override applied</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/vllm-serving/SKILL.md#L30">plugins/tt-metal-qb2-model-bringup/skills/vllm-serving/SKILL.md（30行目）</a></details></article>
+<article id="r35"><div class="row"><b>35</b><code>model-bringup</code></div>
+<p class="instruction">集計済みの報告に反する一件を取り出し、矛盾が残る判断だけを開き直す。</p>
+<p><strong>原手順の要旨</strong>　実装工程は独立審査を通し、指摘を直して再審査する。最終の測定工程は記録の完全性を確認し、精度の受け入れとは分ける。</p>
+<p><strong>残す条件と限界</strong>　記録がそろうことと内容が妥当なことは別の判断になる。元の承認権限は持ち込まない。</p>
+<details><summary>根拠 35 を読む</summary><p>原文の一部　<q lang="en">require independent review</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/model-bringup/SKILL.md#L147">plugins/tt-model-bringup/skills/model-bringup/SKILL.md（147行目）</a></details></article>
+<article id="r36"><div class="row"><b>36</b><code>qualitative-check</code></div>
+<p class="instruction">新旧の案内が両方とも誤っていたら、共有した名簿や前処理から確かめる。</p>
+<p><strong>原手順の要旨</strong>　実際のモデルに沿った同じ入力形式で対照を置き、基準側も同じように失敗する場合は移植先だけの問題として扱わない。</p>
+<p><strong>残す条件と限界</strong>　同じ失敗は新しい経路だけに原因を絞れないことを示す。業務上の妥当性は別に残る。</p>
+<details><summary>根拠 36 を読む</summary><p>原文の一部　<q lang="en">fails the same prompt in the same way</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/qualitative-check/SKILL.md#L41">plugins/tt-model-bringup/skills/qualitative-check/SKILL.md（41行目）</a></details></article>
+<article id="r37"><div class="row"><b>37</b><code>stage-review</code></div>
+<p class="instruction">例外と言われた一件の証拠と影響先を示し、何が確認できれば判断を戻せるかを残す。</p>
+<p><strong>原手順の要旨</strong>　完了前に異常ごとに証拠、経路、対照、調査内容と解決状況を分類する。説明文に記載しただけでは解決としない。</p>
+<p><strong>残す条件と限界</strong>　全体報告の陰に残る反例を扱える。分析担当には元の承認権限はない。</p>
+<details><summary>根拠 37 を読む</summary><p>原文の一部　<q lang="en">Any anomaly</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/stage-review/SKILL.md#L360">plugins/tt-model-bringup/skills/stage-review/SKILL.md（360行目）</a></details></article>
+<article id="r38"><div class="row"><b>38</b><code>tti-release</code></div>
+<p class="instruction">支店を外すと問題が消えても全社の成功に読み替えず、範囲の変更案として分ける。</p>
+<p><strong>原手順の要旨</strong>　提供時の条件を契約と照合し、失敗を避けるために長い入力の上限や評価対象を縮めない。評価側の誤設定修正と区別する。</p>
+<p><strong>残す条件と限界</strong>　対象を狭めて成功しても元の範囲を満たさない。製品の公開手順は扱わない。</p>
+<details><summary>根拠 38 を読む</summary><p>原文の一部　<q lang="en">lowering LongBench or other long-context eval limits</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/tti-release/SKILL.md#L354">plugins/tt-model-bringup/skills/tti-release/SKILL.md（354行目）</a></details></article>
+<a class="back" href="#top">目次へ戻る ↑</a></section>
+<section id="diagnosis"><h2>なぜこの一件だけ困ったか</h2>
+<h3><a href="../skills/intent-probe/references/diagnosis.md#%E8%A8%98%E9%8C%B2%E3%81%AE%E6%9C%89%E5%8A%B9%E7%AF%84%E5%9B%B2%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">記録の有効範囲を確かめる</a></h3>
+<article id="r39"><div class="row"><b>39</b><code>tt-asserts</code></div>
+<p class="instruction">警告が残らないとき、保留が働いていないのか、担当者に理由が届かなかったのかを分ける。</p>
+<p><strong>原手順の要旨</strong>　停止時は、実際に有効だった検査と対応する報告経路を確認する。検査が停止させても通知が出ない場合があり、直接出力する検査もある。</p>
+<p><strong>残す条件と限界</strong>　停止の条件と報告の条件は別々に働く。元の装置では報告手段の併用でデータが壊れる場合もあるため、むやみに併用しない。</p>
+<details><summary>根拠 39 を読む</summary><p>原文の一部　<q lang="en">Enabling an assert family is not enabling a report.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-asserts/SKILL.md#L102">plugins/tt-debug-tools/skills/tt-asserts/SKILL.md（102行目）</a></details></article>
+<article id="r40"><div class="row"><b>40</b><code>tt-dprint</code></div>
+<p class="instruction">同じ経路を通ったことが分かる一件が資料に記載されるかを先に見る。最後の行がまだ確定していない集計は未確定のまま扱う。</p>
+<p><strong>原手順の要旨</strong>　出力が見えない場合は、末尾が確定する条件、出力先、対象の絞り込みを点検する。途中の行は終了時にも残らないことがある。</p>
+<p><strong>残す条件と限界</strong>　出力がない理由は、処理の未実行に限られない。改行や個別ファイルへの出力は元の装置に固有の条件。</p>
+<details><summary>根拠 40 を読む</summary><p>原文の一部　<q lang="en">The host server splits</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-dprint/SKILL.md#L100">plugins/tt-debug-tools/skills/tt-dprint/SKILL.md（100行目）</a></details></article>
+<article id="r41"><div class="row"><b>41</b><code>tt-inspector</code></div>
+<p class="instruction">現在の一覧と当時の履歴を分け、複数の空欄が同じ記録元の失敗から来た場合は、それに頼る判断だけを保留する。</p>
+<p><strong>原手順の要旨</strong>　稼働時に直接取得できた情報と終了後に保存された項目を区別する。保存対象外の情報や初期化失敗で省かれた検査を確認する。</p>
+<p><strong>残す条件と限界</strong>　本体の動作が続いても、記録だけが取れていない場合がある。照会時と保存時の取得範囲は同じとは限らない。</p>
+<details><summary>根拠 41 を読む</summary><p>原文の一部　<q lang="en">The logs are not a substitute for the RPC.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-inspector/SKILL.md#L87">plugins/tt-debug-tools/skills/tt-inspector/SKILL.md（87行目）</a></details></article>
+<article id="r42"><div class="row"><b>42</b><code>tt-noc-dump</code></div>
+<p class="instruction">累計と増分を確かめ、同じ対象の同じ試行の再掲だけを除く。観測を一度すり抜け得る事象を一回の無記録だけで退けない。</p>
+<p><strong>原手順の要旨</strong>　複数装置の終了ごとに累積して出る指摘を最後の集計で読み、前の指摘の再掲を区別する。非決定的な転送では指摘がない回も安全の証明に使わない。</p>
+<p><strong>残す条件と限界</strong>　再掲と再発を混ぜると件数を誤る。元の装置では記録にも負荷があり、収集条件を変えた測定値は比較できない。</p>
+<details><summary>根拠 42 を読む</summary><p>原文の一部　<q lang="en">summary reprints and accumulates</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-noc-dump/SKILL.md#L66">plugins/tt-debug-tools/skills/tt-noc-dump/SKILL.md（66行目）</a></details></article>
+<article id="r43"><div class="row"><b>43</b><code>tt-profiler</code></div>
+<p class="instruction">集計前に、本来載る対象、拠点、期間を確かめる。取込が終わっていない部門を処理ゼロとして平均や総数に入れない。</p>
+<p><strong>原手順の要旨</strong>　複数装置の集計前に、対象区間の各処理が各装置で記録されたかを確認する。欠落の警告が集計表の外にだけ出る場合がある。</p>
+<p><strong>残す条件と限界</strong>　観測された特定の環境での欠落例であり、欠落が常に初回だけに起こる保証はない。</p>
+<details><summary>根拠 43 を読む</summary><p>原文の一部　<q lang="en">profile the steady part of the run</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-profiler/SKILL.md#L104">plugins/tt-debug-tools/skills/tt-profiler/SKILL.md（104行目）</a></details></article>
+<article id="r44"><div class="row"><b>44</b><code>tt-triage</code></div>
+<p class="instruction">収集元が壊れていると分かったら、その集計を根拠に原因を絞るのをやめる。別の受領証など独立した記録で言える範囲を残す。</p>
+<p><strong>原手順の要旨</strong>　停止時の状態を残し、記録の完全性と依存先の成否を早めに確認する。破損した記録を参照する下流の結果を信用しない。</p>
+<p><strong>残す条件と限界</strong>　一時点の正常な観測は断続的な異常を否定できない。停止後には元の照会経路が使えず、調査自体が状態を変えることもある。</p>
+<details><summary>根拠 44 を読む</summary><p>原文の一部　<q lang="en">Check integrity early.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-triage/SKILL.md#L136">plugins/tt-debug-tools/skills/tt-triage/SKILL.md（136行目）</a></details></article>
+<article id="r45"><div class="row"><b>45</b><code>tt-watcher</code></div>
+<p class="instruction">記録方法を変えた直後に見つかった問題の発生時期を保留する。立会いや聞き取りで手順が変わった事例から、通常時の動きを推定しない。</p>
+<p><strong>原手順の要旨</strong>　新たな検査で初めて異常が出た場合、以前の検査範囲を確認する。監視間隔が実行のタイミングに影響するため、発見時期と発生時期を区別する。</p>
+<p><strong>残す条件と限界</strong>　検査方法が変われば、同じ状況でも結果が変わる。元の資料では障害報告の出力先にも記述の揺れがあり、一つの媒体だけに決められない。</p>
+<details><summary>根拠 45 を読む</summary><p>原文の一部　<q lang="en">A trip is not proof of a regression.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-watcher/SKILL.md#L110">plugins/tt-debug-tools/skills/tt-watcher/SKILL.md（110行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/diagnosis.md#%E5%90%8C%E3%81%98%E4%B8%80%E4%BB%B6%E3%82%92%E5%8F%97%E3%81%91%E6%B8%A1%E3%81%97%E3%81%AE%E4%B8%A1%E5%81%B4%E3%81%A7%E8%BF%BD%E3%81%86">同じ一件を受け渡しの両側で追う</a></h3>
+<article id="r46"><div class="row"><b>46</b><code>autotriage</code></div>
+<p class="instruction">共通の連絡を待つ複数人がいたら、人数を原因の数とせず、その一件を受け渡しの両側で追う。件数が同じでも対象の一致を確かめる。</p>
+<p><strong>原手順の要旨</strong>　停止時の記録があれば、状態を壊さず、何を誰が何回発行して誰が受け取ったかを追う。停止箇所と成功例との差の両方を説明する最初の違反を探す。</p>
+<p><strong>残す条件と限界</strong>　多数の待機箇所が一つの滞りから生じ得る。取得済み記録がなければ、ソースのみの調査に切り替わり、実際の状態は未確認となる。</p>
+<details><summary>根拠 46 を読む</summary><p>原文の一部　<q lang="en">concrete producer/consumer</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-autodebug/skills/autotriage/SKILL.md#L29">plugins/tt-autodebug/skills/autotriage/SKILL.md（29行目）</a></details></article>
+<article id="r47"><div class="row"><b>47</b><code>tt-dprint</code></div>
+<p class="instruction">引継ぎ時に使われた明細の版を追う。後から更新した一覧の値を、すでに渡した伝票の値として使わない。</p>
+<p><strong>原手順の要旨</strong>　内部の値を読むときは、読み書きする側と、対象が入れ替わる前に値を読める区間を確認する。区間を外れると別の対象の値になる。</p>
+<p><strong>残す条件と限界</strong>　現在の参照先から以前の値を推定できない場合がある。装置固有の区間を一般の業務規則にはしない。</p>
+<details><summary>根拠 47 を読む</summary><p>原文の一部　<q lang="en">Tile prints sample the pointer, not the tile.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-dprint/SKILL.md#L118">plugins/tt-debug-tools/skills/tt-dprint/SKILL.md（118行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/diagnosis.md#%E5%BE%85%E3%81%A1%E3%81%A8%E7%B5%90%E6%9E%9C%E3%81%AE%E9%81%95%E3%81%84%E3%82%92%E5%88%87%E3%82%8A%E5%88%86%E3%81%91%E3%82%8B">待ちと結果の違いを切り分ける</a></h3>
+<article id="r48"><div class="row"><b>48</b><code>tt-profiler</code></div>
+<p class="instruction">同じ試行の開始と終了を使い、顧客の待ち時間とその間に並行した担当者の処理時間を二重に加算しない。</p>
+<p><strong>原手順の要旨</strong>　同じ処理区間の開始と終了を対応づけ、同じ時計の単位で差を取る。待機を含む区間に注意し、計測の負荷が異なる実行を比較しない。</p>
+<p><strong>残す条件と限界</strong>　他の場所の処理を待つ時間を含むことがあり、区間長から実作業の長さは一意に決まらない。</p>
+<details><summary>根拠 48 を読む</summary><p>原文の一部　<q lang="en">cycles since reset</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-profiler/SKILL.md#L212">plugins/tt-debug-tools/skills/tt-profiler/SKILL.md（212行目）</a></details></article>
+<article id="r49"><div class="row"><b>49</b><code>tt-ttnn-flags</code></div>
+<p class="instruction">先に進めない場合は開始と終了の対応を、完了したが違う場合は正しい例との最初の違いを調べる。記録の中断も候補に残す。</p>
+<p><strong>原手順の要旨</strong>　開始に対応する終了がない処理を探す場合と、各処理を基準に照らして最初に異なる出力を探す場合で調べ方を分ける。基準値からの逸脱だけで不具合と断定しない。</p>
+<p><strong>残す条件と限界</strong>　比較や記録が実際に有効だったかが前提。高速モードでの比較の有効性は本文内の説明が食い違うため、設定名からの推定を転用しない。</p>
+<details><summary>根拠 49 を読む</summary><p>原文の一部　<q lang="en">an orphan</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-ttnn-flags/SKILL.md#L20">plugins/tt-debug-tools/skills/tt-ttnn-flags/SKILL.md（20行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/diagnosis.md#%E5%9B%9E%E9%81%BF%E7%AD%96%E3%81%A7%E5%A4%89%E3%82%8F%E3%81%A3%E3%81%9F%E6%9D%A1%E4%BB%B6%E3%82%92%E7%B5%9E%E3%82%8B">回避策で変わった条件を絞る</a></h3>
+<article id="r50"><div class="row"><b>50</b><code>autofix</code></div>
+<p class="instruction">交代や再試行の前後で、前の情報が残りすぎた場合と、次の担当に必要な情報が早く消えた場合を別々に確かめる。</p>
+<p><strong>原手順の要旨</strong>　初回、再利用時、再実行時の対象を突き合わせ、更新される値が古い状態で残らないかを確認する。検証できない実行結果は断定しない。</p>
+<p><strong>残す条件と限界</strong>　外見上の入力が同じでも、前の処理から受け継ぐ状態が違う場合がある。</p>
+<details><summary>根拠 50 を読む</summary><p>原文の一部　<q lang="en">compare cold, warm, and replayed program identities</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-autodebug/skills/autofix/SKILL.md#L33">plugins/tt-autodebug/skills/autofix/SKILL.md（33行目）</a></details></article>
+<article id="r51"><div class="row"><b>51</b><code>autotriage</code></div>
+<p class="instruction">対策が存在する場合は、該当者がそのとき使えたか、使っても問題が残ったかを確認してから必要性を判断する。</p>
+<p><strong>原手順の要旨</strong>　提案した処理が既存の実装にないことを確かめる。すでにある場合は、その入力や状態を用意する側まで調査対象を広げる。</p>
+<p><strong>残す条件と限界</strong>　ある操作を追加する提案は、同じ操作がすでに存在すると説明力を失う。既存の動作が当該経路でも有効かは別に確認が要る。</p>
+<details><summary>根拠 51 を読む</summary><p>原文の一部　<q lang="en">reported passing/failing contrast</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-autodebug/skills/autotriage/SKILL.md#L31">plugins/tt-autodebug/skills/autotriage/SKILL.md（31行目）</a></details></article>
+<article id="r52"><div class="row"><b>52</b><code>tt-exalens</code></div>
+<p class="instruction">再送後に受領できた場合、初回分の遅延到着、別担当の救済、再送分の到着を受領側の記録で区別する。経路を強制変更しない。</p>
+<p><strong>原手順の要旨</strong>　特定の経路が使えるかを調べる場合は、自動的に別経路へ切り替わる挙動を除いて判定する。停止させて読むと状態が変わることにも注意する。</p>
+<p><strong>残す条件と限界</strong>　見かけ上の成功から実際に通った経路を逆算できない。経路の切替や書込みには元の装置と権限が要る。</p>
+<details><summary>根拠 52 を読む</summary><p>原文の一部　<q lang="en">NOC failover is automatic and silent.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-debug-tools/skills/tt-exalens/SKILL.md#L93">plugins/tt-debug-tools/skills/tt-exalens/SKILL.md（93行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/diagnosis.md#%E8%A6%8B%E7%AB%8B%E3%81%A6%E3%82%92%E5%B4%A9%E3%81%97%E3%81%A6%E8%81%9E%E3%81%8D%E7%9B%B4%E3%81%99">見立てを崩して聞き直す</a></h3>
+<article id="r53"><div class="row"><b>53</b><code>autodebug</code></div>
+<p class="instruction">許可があれば先行案を伏せて争点を一つ渡し、返った根拠を同じ版の原資料で確かめる。自己点検ならその旨を記す。</p>
+<p><strong>原手順の要旨</strong>　調査担当は別の文脈で実行対象を動かさず、ソースを編集せずに調べる。呼び出し側は完了を待ち、報告の主要な主張を当該版のソースで照合する。</p>
+<p><strong>残す条件と限界</strong>　独立調査でも誤りは残る。元の起動手段と隔離要件は装置調査のもので、意図分析での共有許可を与えない。</p>
+<details><summary>根拠 53 を読む</summary><p>原文の一部　<q lang="en">wait for that task to complete</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-autodebug/skills/autodebug/SKILL.md#L32">plugins/tt-autodebug/skills/autodebug/SKILL.md（32行目）</a></details></article>
+<article id="r54"><div class="row"><b>54</b><code>autodebug</code></div>
+<p class="instruction">支店や試行ごとに、困った例と困らなかった例を同じ基準で見る。仮定にしか根拠がない原因を、顧客の目的の代わりに置かない。</p>
+<p><strong>原手順の要旨</strong>　根拠のある所見を追試案と分ける。調査手引きに従い、報告の版と実際の経路をそろえ、各候補が成立する条件と説明できない事例を示す。</p>
+<p><strong>残す条件と限界</strong>　調査範囲の外でしか確かめられない仮定がある。ある症状を起こし得るだけでは、この事例で起きたとは言えない。</p>
+<details><summary>根拠 54 を読む</summary><p>原文の一部　<q lang="en">distinguish supported findings from suggested follow-ups</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-autodebug/skills/autodebug/SKILL.md#L33">plugins/tt-autodebug/skills/autodebug/SKILL.md（33行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/diagnosis.md#%E6%8C%81%E3%81%A1%E5%B8%B0%E3%82%8A%E3%81%AE%E6%B3%A8%E6%96%87%E3%81%A7%E8%A9%A6%E3%81%99">持ち帰りの注文で試す</a></h3>
+<article id="r55"><div class="row"><b>55</b><code>autofix</code></div>
+<p class="instruction">困った作業が最初に分かれる時点を選ぶ。再連絡の要望なら、渡す前と渡した後のどちらで必要になったかを確かめる。</p>
+<p><strong>原手順の要旨</strong>　診断が弱ければ調査に戻る。修正依頼がある場合は、下流の症状を隠さず、最初の不整合を優先する。各仮説を一つの検査で区別し、変更を必要範囲に限る。</p>
+<p><strong>残す条件と限界</strong>　説明の違いによって必要な対応が変わる。修正や実機検証は元の依頼と利用環境に依存し、分析には持ち込まない。</p>
+<details><summary>根拠 55 を読む</summary><p>原文の一部　<q lang="en">List plausible fixes in priority order.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-autodebug/skills/autofix/SKILL.md#L14">plugins/tt-autodebug/skills/autofix/SKILL.md（14行目）</a></details></article>
+<a class="back" href="#top">目次へ戻る ↑</a></section>
+<section id="measurement"><h2>改善の数字をどう読むか</h2>
+<h3><a href="../skills/intent-probe/references/measurement.md#%E5%90%8C%E3%81%98%E5%95%8F%E3%81%84%E3%81%A7%E6%AF%94%E8%BC%83%E3%81%99%E3%82%8B">同じ問いで比較する</a></h3>
+<article id="r56"><div class="row"><b>56</b><code>evals</code></div>
+<p class="instruction">標準品と特注品のように難しさで分け、構成をそろえた比較と実績を分ける。</p>
+<p><strong>原手順の要旨</strong>　初回の前に評価対象を固定し、再確認にも同じ対象を使う。難易度別に集計し、少数の試行から公表値の優劣を決めない。</p>
+<p><strong>残す条件と限界</strong>　対象の違いによる変動がある。元の課題数や区間幅は別の母集団に適用できない。</p>
+<details><summary>根拠 56 を読む</summary><p>原文の一部　<q lang="en">benchmark&#x27;s difficulty mix</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/evals/SKILL.md#L12">plugins/tt-metal-qb2-model-bringup/skills/evals/SKILL.md（12行目）</a></details></article>
+<article id="r57"><div class="row"><b>57</b><code>benchmark-model</code></div>
+<p class="instruction">比較する版、対象、終点、母集団、採点方法を突き合わせ、後で足した難例は別に示す。</p>
+<p><strong>原手順の要旨</strong>　採点法と生成設定を先に選び、共通の対象を再利用する。新規評価は結果を見る前に対象を固定し、識別子、内容の照合情報、母集団の件数を残す。</p>
+<p><strong>残す条件と限界</strong>　同じ評価名でも問題や採点法が違えば比較が崩れる。元の同時要求数は用途固有。</p>
+<details><summary>根拠 57 を読む</summary><p>原文の一部　<q lang="en">Reuse the packaged common question subsets.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/benchmark-model/SKILL.md#L18">plugins/tt-model-bringup/skills/benchmark-model/SKILL.md（18行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/measurement.md#%E6%94%B9%E5%96%84%E3%81%AE%E4%B8%8A%E9%99%90%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">改善の上限を確かめる</a></h3>
+<article id="r58"><div class="row"><b>58</b><code>served-speed</code></div>
+<p class="instruction">全体の件数が増えたとき、一人の待ちと、再開後に実際に省けた作業を別に確かめる。</p>
+<p><strong>原手順の要旨</strong>　配信記録から利用者別と全体の処理量、再計算、工程間の待ちを分けて示す。独自の再利用機構があればその値を参照する。</p>
+<p><strong>残す条件と限界</strong>　外側の計測点から内部の再利用が見えない場合がある。元の配信設定は引き継がない。</p>
+<details><summary>根拠 58 を読む</summary><p>原文の一部　<q lang="en">tokens/s per user and in total</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/served-speed/SKILL.md#L23">plugins/tt-metal-qb2-model-bringup/skills/served-speed/SKILL.md（23行目）</a></details></article>
+<article id="r59"><div class="row"><b>59</b><code>speed</code></div>
+<p class="instruction">並列なら遅い方、直列なら合計を基に、同じ一件で短縮できる時間を求める。</p>
+<p><strong>原手順の要旨</strong>　工程ごとの下限を見積もり、異なる資源の重なりと同じ資源の直列処理を分ける。測定が下限を割ったら測定法か作業量を見直す。</p>
+<p><strong>残す条件と限界</strong>　同時に進む時間を足すと短縮余地を過大に見積もる。機器の速度は業務の下限にできない。</p>
+<details><summary>根拠 59 を読む</summary><p>原文の一部　<q lang="en">Floors for one stage</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/speed/SKILL.md#L21">plugins/tt-metal-qb2-model-bringup/skills/speed/SKILL.md（21行目）</a></details></article>
+<article id="r60"><div class="row"><b>60</b><code>optimize</code></div>
+<p class="instruction">一件の短縮できない区間、変更対象の区間、顧客が使えるまでの時間から説明のつかない差を出す。</p>
+<p><strong>原手順の要旨</strong>　配信サービス外の最適化した処理では、同じ実行の理論下限、機器の処理時間、利用側から見た全体時間を並べて差を説明する。</p>
+<p><strong>残す条件と限界</strong>　部分の速さが利用側の速さを保証しない。機器計測を行えない経路に同じ測定を課さない。</p>
+<details><summary>根拠 60 を読む</summary><p>原文の一部　<q lang="en">reconcile three numbers</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/optimize/SKILL.md#L121">plugins/tt-model-bringup/skills/optimize/SKILL.md（121行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/measurement.md#%E8%A6%8B%E3%81%88%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E5%A4%B1%E6%95%97%E3%82%92%E6%88%BB%E3%81%99">見えなかった失敗を戻す</a></h3>
+<article id="r61"><div class="row"><b>61</b><code>device-jobs</code></div>
+<p class="instruction">版と並行編集の有無を確かめ、比較時点を復元できない差は未確認に戻す。</p>
+<p><strong>原手順の要旨</strong>　検証対象をコミット時点のコピーに固定して作業中の編集を遮断する。機器を使う処理は直列にし、他者の処理を止めない。</p>
+<p><strong>残す条件と限界</strong>　途中の変更や資源の競合で比較条件が変わり得る。機器操作は対象外。</p>
+<details><summary>根拠 61 を読む</summary><p>原文の一部　<q lang="en">A frozen snapshot</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/device-jobs/SKILL.md#L33">plugins/tt-metal-qb2-model-bringup/skills/device-jobs/SKILL.md（33行目）</a></details></article>
+<article id="r62"><div class="row"><b>62</b><code>evals</code></div>
+<p class="instruction">代行や手本で通った件数を残し、期限内完了と自力完了を別々に数える。</p>
+<p><strong>原手順の要旨</strong>　解決した課題の履歴を照合し、外部から取得した修正を使った成功は失敗として、監査前後の両方の値を報告する。</p>
+<p><strong>残す条件と限界</strong>　答えの入手は自力解決を示さない。顧客業務で許される支援は目的に従って分類する。</p>
+<details><summary>根拠 62 を読む</summary><p>原文の一部　<q lang="en">report raw and audited</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/evals/SKILL.md#L44">plugins/tt-metal-qb2-model-bringup/skills/evals/SKILL.md（44行目）</a></details></article>
+<article id="r63"><div class="row"><b>63</b><code>tt-device-usage</code></div>
+<p class="instruction">共用や調査による追加作業があった時間を、通常時の所要時間から区別する。</p>
+<p><strong>原手順の要旨</strong>　並行した機器処理の実経過時間を同条件の値と見なさず、機器時間を示すか直列の記録を使う。監視と性能計測も別にする。</p>
+<p><strong>残す条件と限界</strong>　負荷や観測方法が比較そのものを変え得る。機器への操作は扱わない。</p>
+<details><summary>根拠 63 を読む</summary><p>原文の一部　<q lang="en">concurrent one-process-per-chip runs</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/tt-device-usage/SKILL.md#L21">plugins/tt-model-bringup/skills/tt-device-usage/SKILL.md（21行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/measurement.md#%E5%BE%97%E3%81%A8%E5%BC%95%E3%81%8D%E6%8F%9B%E3%81%88%E3%81%AB%E5%A4%B1%E3%81%86%E3%82%82%E3%81%AE%E3%82%92%E7%A4%BA%E3%81%99">得と引き換えに失うものを示す</a></h3>
+<article id="r64"><div class="row"><b>64</b><code>accuracy</code></div>
+<p class="instruction">全体の一致率とともに、長い明細の端数行や金額が変わった一件を追う。</p>
+<p><strong>原手順の要旨</strong>　層ごとの相関だけで判定せず、固定した文章で基準計算との出力分布と最上位の一致を、短い位置と長い位置に分けて調べる。</p>
+<p><strong>残す条件と限界</strong>　各部が似ていても、小さな偏りが最終選択を変え得る。元の精度基準値は転用しない。</p>
+<details><summary>根拠 64 を読む</summary><p>原文の一部　<q lang="en">can hide a small uniform error</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-metal-qb2-model-bringup/skills/accuracy/SKILL.md#L12">plugins/tt-metal-qb2-model-bringup/skills/accuracy/SKILL.md（12行目）</a></details></article>
+<article id="r65"><div class="row"><b>65</b><code>datatype-sweep</code></div>
+<p class="instruction">必須条件を外れた案を分け、普段のばらつきに収まる差を改善と言い切らない。</p>
+<p><strong>原手順の要旨</strong>　全参照で基準を満たす候補から速度で選ぶ。直列に測り直した基準の振れ幅内では同等と扱い、単純で安全な方を優先する。</p>
+<p><strong>残す条件と限界</strong>　速さと精度の交換条件が隠れない。業務の採否や許容差は顧客に属する。</p>
+<details><summary>根拠 65 を読む</summary><p>原文の一部　<q lang="en">Select the fastest config that satisfies the acceptance bar</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-model-bringup/skills/datatype-sweep/SKILL.md#L161">plugins/tt-model-bringup/skills/datatype-sweep/SKILL.md（161行目）</a></details></article>
+<a class="back" href="#top">目次へ戻る ↑</a></section>
+<section id="challenge"><h2>指摘はどこまで成り立つか</h2>
+<h3><a href="../skills/intent-probe/references/challenge.md#%E7%82%B9%E6%A4%9C%E3%81%99%E3%82%8B%E5%88%A4%E6%96%AD%E3%82%92%E9%81%B8%E3%81%B6">点検する判断を選ぶ</a></h3>
+<article id="r66"><div class="row"><b>66</b><code>tt-review-router</code></div>
+<p class="instruction">一つの判断を覆し得る観点を絞る。独立の論点は分け、最後に相互の前提を突き合わせる。</p>
+<p><strong>原手順の要旨</strong>　共通規則の上で変更内容から専門領域を二つまで選ぶ。該当しなければ共通規則だけで読み、紛らわしい候補を外した理由を示す。</p>
+<p><strong>残す条件と限界</strong>　数値の主張と実装の変更は別々に検討できる。ファイルの配置だけでは対象が決まらない。</p>
+<details><summary>根拠 66 を読む</summary><p>原文の一部　<q lang="en">Route on what changed, not on where the file lives.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-review-router/SKILL.md#L44">plugins/tt-review-skills/skills/tt-review-router/SKILL.md（44行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/common/tt-review-router/SKILL.md#L44">skills/common/tt-review-router/SKILL.md（44行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/challenge.md#%E5%8F%97%E3%81%91%E6%B8%A1%E3%81%97%E3%82%92%E4%B8%A1%E5%81%B4%E3%81%8B%E3%82%89%E8%BF%BD%E3%81%86">受け渡しを両側から追う</a></h3>
+<article id="r67"><div class="row"><b>67</b><code>tt-vllm-serving-review</code></div>
+<p class="instruction">受付と審査で同じ言葉が指す出来事を別々に定義し、同じ依頼が通常経路と例外経路でどう渡ったか照合する。</p>
+<p><strong>原手順の要旨</strong>　同名の並列度を比べる前に実際の呼出元・起動条件と受取側の契約を照合する。試験用の経路だけで判断せず、未確認は明示して重要度を下げる。</p>
+<p><strong>残す条件と限界</strong>　両者が異なる数え方をしていても、それだけで不整合とは決まらない。</p>
+<details><summary>根拠 67 を読む</summary><p>原文の一部　<q lang="en">read the active caller</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-vllm-serving-review/SKILL.md#L33">plugins/tt-review-skills/skills/tt-vllm-serving-review/SKILL.md（33行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/inference/tt-vllm-serving-review/SKILL.md#L33">skills/inference/tt-vllm-serving-review/SKILL.md（33行目）</a></details></article>
+<article id="r68"><div class="row"><b>68</b><code>ttnn-op-kernel-review</code></div>
+<p class="instruction">実際に使った経路で渡し手と受け手の記録を対応付け、例外、途中終了、対象ゼロ件でも相手が待ち続けないかを調べる。</p>
+<p><strong>原手順の要旨</strong>　処理の入口、読み取り、演算、書き込みを合わせて追い、指摘には受け渡す両端を示す。標準設定で補助処理が担う初期化を欠落扱いしない。</p>
+<p><strong>残す条件と限界</strong>　片側の記録だけでは引渡しや役割の欠落を断定できない。</p>
+<details><summary>根拠 68 を読む</summary><p>原文の一部　<q lang="en">kernel file and line</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/ttnn-op-kernel-review/SKILL.md#L99">plugins/tt-review-skills/skills/ttnn-op-kernel-review/SKILL.md（99行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/ttnn/ttnn-op-kernel-review/SKILL.md#L99">skills/ttnn/ttnn-op-kernel-review/SKILL.md（99行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/challenge.md#%E9%A0%86%E7%95%AA%E3%81%A8%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%97%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B">順番と繰り返しを変える</a></h3>
+<article id="r69"><div class="row"><b>69</b><code>llk-race-audit-review</code></div>
+<p class="instruction">前の案件と割込みを一つずつ変える。再照合が働くとした根拠を同じ経路で確かめ、反対の根拠を元の指摘に添える。</p>
+<p><strong>原手順の要旨</strong>　同時実行と前回の状態の持ち越しを別々に調べ、安全とする前提を対象箇所で突き合わせる。統合で指摘を消さず、未調査の範囲を残したまま網羅を宣言しない。</p>
+<p><strong>残す条件と限界</strong>　単独で成功した証拠では前後の相互作用を否定できない。装置の状態保持は業務では仮説に限る。</p>
+<details><summary>根拠 69 を読む</summary><p>原文の一部　<q lang="en">Record the assumption behind every SAFE verdict.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/llk-race-audit-review/SKILL.md#L50">plugins/tt-review-skills/skills/llk-race-audit-review/SKILL.md（50行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/llk/llk-race-audit-review/SKILL.md#L50">skills/llk/llk-race-audit-review/SKILL.md（50行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/challenge.md#%E4%BB%B6%E6%95%B0%E3%81%A8%E8%B2%A0%E6%8B%85%E3%82%92%E6%95%B0%E3%81%88%E7%9B%B4%E3%81%99">件数と負担を数え直す</a></h3>
+<article id="r70"><div class="row"><b>70</b><code>tt-l1-memory-review</code></div>
+<p class="instruction">枠を増やす要望なら、同時に必要だった数、仮押さえの期限、二度発生した作業の根拠を調べる。</p>
+<p><strong>原手順の要旨</strong>　容量を収めるための調整に先立ち、何をいつまで保持するか、再利用できるか、実際に必要な最大量を調べる。測定なしに分割の優劣を断定しない。</p>
+<p><strong>残す条件と限界</strong>　上限に収まることと、そもそも必要な量かどうかは別に確かめられる。</p>
+<details><summary>根拠 70 を読む</summary><p>原文の一部　<q lang="en">Inventory before solve.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-l1-memory-review/SKILL.md#L37">plugins/tt-review-skills/skills/tt-l1-memory-review/SKILL.md（37行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/metal/tt-l1-memory-review/SKILL.md#L37">skills/metal/tt-l1-memory-review/SKILL.md（37行目）</a></details></article>
+<article id="r71"><div class="row"><b>71</b><code>tt-model-bringup-review</code></div>
+<p class="instruction">帳票の行、枠、延べ件数、実人数を分け、統合により一人だけに必要な条件が落ちないか調べる。</p>
+<p><strong>原手順の要旨</strong>　計算用に埋めた行を実際の利用者に含めない。入出力の対応を保ち、処理をまとめる前に個別の配置や精度の制約を調べる。</p>
+<p><strong>残す条件と限界</strong>　形式が合うことだけでは元の対象を保ったと判断できない。</p>
+<details><summary>根拠 71 を読む</summary><p>原文の一部　<q lang="en">one logical token</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-model-bringup-review/SKILL.md#L58">plugins/tt-review-skills/skills/tt-model-bringup-review/SKILL.md（58行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/models/tt-model-bringup-review/SKILL.md#L58">skills/models/tt-model-bringup-review/SKILL.md（58行目）</a></details></article>
+<article id="r72"><div class="row"><b>72</b><code>tt-multichip-ccl-review</code></div>
+<p class="instruction">拠点をまたぐ同一人、各拠点で加えた共通分、分母が違う率の単純平均を一つずつ見直す。</p>
+<p><strong>原手順の要旨</strong>　分割と集計の軸を照合し、各装置での重複加算や局所統計での取り違えを調べる。実際に分割されていない軸には分散処理を強いない。</p>
+<p><strong>残す条件と限界</strong>　出力の形が同じでも内容は異なり得る。装置数ごとの定数は持ち込まない。</p>
+<details><summary>根拠 72 を読む</summary><p>原文の一部　<q lang="en">Check the axis, not just the op.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-multichip-ccl-review/SKILL.md#L77">plugins/tt-review-skills/skills/tt-multichip-ccl-review/SKILL.md（77行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/models/tt-multichip-ccl-review/SKILL.md#L77">skills/models/tt-multichip-ccl-review/SKILL.md（77行目）</a></details></article>
+<article id="r73"><div class="row"><b>73</b><code>tt-perf-claim-review</code></div>
+<p class="instruction">初回と再訪を分け、同じ始点と終点で作業者別の実時間を比べる。小差でばらつきが不明なら差を裏付けられないと伝える。</p>
+<p><strong>原手順の要旨</strong>　数値を主張したとき、同条件の反復、絶対値、測定した範囲を調べる。配信段階は配信指標で評価し、測っていない逆の結論も出さない。</p>
+<p><strong>残す条件と限界</strong>　一部の処理時間や全体に占める割合では、利用者が待つ時間を立証できない。</p>
+<details><summary>根拠 73 を読む</summary><p>原文の一部　<q lang="en">Do not assert a counter-claim you have not measured.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-perf-claim-review/SKILL.md#L66">plugins/tt-review-skills/skills/tt-perf-claim-review/SKILL.md（66行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/common/tt-perf-claim-review/SKILL.md#L66">skills/common/tt-perf-claim-review/SKILL.md（66行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/challenge.md#%E4%BB%A3%E6%9B%BF%E6%A1%88%E3%81%AE%E5%90%8C%E7%AD%89%E6%80%A7%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B">代替案の同等性を確かめる</a></h3>
+<article id="r74"><div class="row"><b>74</b><code>llk-perf-audit-review</code></div>
+<p class="instruction">人が省ける手順と別の仕組みがすでに担う手順を分け、空欄や取消時にも同じ制約を守れるかを見る。</p>
+<p><strong>原手順の要旨</strong>　自動で配置される命令と手書き命令を区別し、改善案の同等性を許容範囲と境界値で示す。裏付けがなければ提案に留め、性能値を推測しない。</p>
+<p><strong>残す条件と限界</strong>　速度のために必要な順序や特殊な入力での振る舞いを失えない。命令の規則自体は転用しない。</p>
+<details><summary>根拠 74 を読む</summary><p>原文の一部　<q lang="en">state the equivalence argument</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/llk-perf-audit-review/SKILL.md#L50">plugins/tt-review-skills/skills/llk-perf-audit-review/SKILL.md（50行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/llk/llk-perf-audit-review/SKILL.md#L50">skills/llk/llk-perf-audit-review/SKILL.md（50行目）</a></details></article>
+<article id="r75"><div class="row"><b>75</b><code>tt-precision-review</code></div>
+<p class="instruction">登録時と更新時で期待した扱いが実際に届いたかを見る。例示だけで実利用時の制約や同意を確定しない。</p>
+<p><strong>原手順の要旨</strong>　精度方針を対象群ごとに定めて実際の演算で確認する。初回と更新の要求を区別し、合成入力だけの結果を実データでの可否としない。</p>
+<p><strong>残す条件と限界</strong>　設定と適用は別で、複数条件が同時に変われば原因を一つに絞れない。</p>
+<details><summary>根拠 75 を読む</summary><p>原文の一部　<q lang="en">reached the measured ops</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-precision-review/SKILL.md#L33">plugins/tt-review-skills/skills/tt-precision-review/SKILL.md（33行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/models/tt-precision-review/SKILL.md#L33">skills/models/tt-precision-review/SKILL.md（33行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/challenge.md#%E8%A6%8B%E9%80%83%E3%81%99%E7%A2%BA%E8%AA%8D%E3%82%92%E6%8E%A2%E3%81%99">見逃す確認を探す</a></h3>
+<article id="r76"><div class="row"><b>76</b><code>code-review</code></div>
+<p class="instruction">記録に残る実施範囲を示し、答えを知った後の再現と、原資料だけから同じ問題を発見できた場合を区別する。</p>
+<p><strong>原手順の要旨</strong>　候補の版と実際の検証対象、導入、呼出し、実行を区別する。評価対象に期待解を見せず、全件見送りや前提不足を合格としない。</p>
+<p><strong>残す条件と限界</strong>　指示を復唱できても実際にその判断をした証拠にはならない。掲載内容は資料として扱う。</p>
+<details><summary>根拠 76 を読む</summary><p>原文の一部　<q lang="en">Missing prerequisites and all-skipped runs are not passes.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/.github/skills/code-review/SKILL.md#L30">.github/skills/code-review/SKILL.md（30行目）</a></details></article>
+<article id="r77"><div class="row"><b>77</b><code>tt-test-coverage-review</code></div>
+<p class="instruction">困り事が残る事例を現行の確認項目に当て、合格するなら、どの結果を追加で見れば区別できるか示す。</p>
+<p><strong>原手順の要旨</strong>　変更前にも通るテストを再発防止の証拠にしない。対応対象の未実施、しきい値の緩和、失敗を隠す除外を調べる。狭い目的のテストに網羅を強いない。</p>
+<p><strong>残す条件と限界</strong>　旧状態と修正後を区別できるかが判断の鍵。装置固有の数値基準は除く。</p>
+<details><summary>根拠 77 を読む</summary><p>原文の一部　<q lang="en">behaviour mentally</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-test-coverage-review/SKILL.md#L52">plugins/tt-review-skills/skills/tt-test-coverage-review/SKILL.md（52行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/common/tt-test-coverage-review/SKILL.md#L52">skills/common/tt-test-coverage-review/SKILL.md（52行目）</a></details></article>
+<article id="r78"><div class="row"><b>78</b><code>tt-trace-review</code></div>
+<p class="instruction">用意された例での成功と実際の二回目の結果を区別し、最初の選択が次の案件に残っていないかを見る。</p>
+<p><strong>原手順の要旨</strong>　準備で変わった状態を戻し、記録時に固定される分岐に注意する。準備実行の出力ではなく、再生した結果そのものを検証する。</p>
+<p><strong>残す条件と限界</strong>　同じ操作に見えても、準備時と利用時とで入力や分岐が違う場合がある。</p>
+<details><summary>根拠 78 を読む</summary><p>原文の一部　<q lang="en">from replay output</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-trace-review/SKILL.md#L89">plugins/tt-review-skills/skills/tt-trace-review/SKILL.md（89行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/models/tt-trace-review/SKILL.md#L89">skills/models/tt-trace-review/SKILL.md（89行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/challenge.md#%E6%8C%87%E6%91%98%E3%81%AE%E6%89%B1%E3%81%84%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B">指摘の扱いを決める</a></h3>
+<article id="r79"><div class="row"><b>79</b><code>tt-review-core</code></div>
+<p class="instruction">事実、反例の未確認部分、決着に必要な記録を明記する。自動的に不合格や必須の修正にしない。</p>
+<p><strong>原手順の要旨</strong>　指摘には位置と根拠を付ける。根拠が皆無なら載せず、一部の前提を確認できない場合は重要度を一段下げて未解決事項を残す。投稿しない。</p>
+<p><strong>残す条件と限界</strong>　裏付けの有無と影響の大きさを分ける。元の区分は承認権限を決めるものではない。</p>
+<details><summary>根拠 79 を読む</summary><p>原文の一部　<q lang="en">something you could not verify</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-review-core/SKILL.md#L33">plugins/tt-review-skills/skills/tt-review-core/SKILL.md（33行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/common/tt-review-core/SKILL.md#L33">skills/common/tt-review-core/SKILL.md（33行目）</a></details></article>
+<h3><a href="../skills/intent-probe/references/challenge.md#%E5%88%A4%E6%96%AD%E3%82%92%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%90">判断を引き継ぐ</a></h3>
+<article id="r80"><div class="row"><b>80</b><code>tt-comment-hygiene-review</code></div>
+<p class="instruction">引継ぎで失われる条件を明記する。旧版との違いは履歴に置き、今も選べる二つの手段はそれぞれの適用条件を残す。</p>
+<p><strong>原手順の要旨</strong>　初見の人が誤用しそうな暗黙の順序や定数を見つけ、現行の制約や公開説明と実態を照合する。自明な注釈や書式の好みは求めない。</p>
+<p><strong>残す条件と限界</strong>　変更の経緯は現行の条件を説明しない。履歴にしか残っていない判断が対象。</p>
+<details><summary>根拠 80 を読む</summary><p>原文の一部　<q lang="en">patterns a newcomer would plausibly misuse</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-comment-hygiene-review/SKILL.md#L58">plugins/tt-review-skills/skills/tt-comment-hygiene-review/SKILL.md（58行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/common/tt-comment-hygiene-review/SKILL.md#L58">skills/common/tt-comment-hygiene-review/SKILL.md（58行目）</a></details></article>
+<article id="r81"><div class="row"><b>81</b><code>tt-split-pr-by-codeowners</code></div>
+<p class="instruction">独立に決められる論点だけを根拠・検証例ごと分ける。代理権や既決事項は当該の規程で確認し、同じ決裁を繰り返す分割を避ける。</p>
+<p><strong>原手順の要旨</strong>　対象ブランチの有効な承認規則で代替可能な人と必要数、承認済みを区別し、変更とテストを一緒に保つ。分割益がなければ勧めず、提案で止める。</p>
+<p><strong>残す条件と限界</strong>　大きさや担当者数は意思決定の数と違う。コード所有者の規則を顧客業務に転用しない。</p>
+<details><summary>根拠 81 を読む</summary><p>原文の一部　<q lang="en">A behaviour change ships with its test.</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/plugins/tt-review-skills/skills/tt-split-pr-by-codeowners/SKILL.md#L35">plugins/tt-review-skills/skills/tt-split-pr-by-codeowners/SKILL.md（35行目）</a><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/common/tt-split-pr-by-codeowners/SKILL.md#L35">skills/common/tt-split-pr-by-codeowners/SKILL.md（35行目）</a></details></article>
+<article id="r82"><div class="row"><b>82</b><code>tt-skills-upstream-audit</code></div>
+<p class="instruction">前回の判断が依存する条項と適用版に戻る。他の節だけの改訂と判断を変える訂正を分ける。</p>
+<p><strong>原手順の要旨</strong>　記録した版以降の対象箇所の変更を調べる。到達不能や参照の不備を変更と区別し、意味が変わる差分は更新案として示す。自動適用しない。</p>
+<p><strong>残す条件と限界</strong>　出典に動きがなくても元の解釈の正しさは確認できない。アクセスできない資料は未確認。</p>
+<details><summary>根拠 82 を読む</summary><p>原文の一部　<q lang="en">snapshot SHA we vendored from</q></p><a class="src" href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/skills/meta/tt-skills-upstream-audit/SKILL.md#L44">skills/meta/tt-skills-upstream-audit/SKILL.md（44行目）</a></details></article>
+<a class="back" href="#top">目次へ戻る ↑</a></section>
+</main>
+<footer>
+<h2>読み方と対象範囲</h2>
+<p>照合したのは <a href="https://github.com/tenstorrent/skills/tree/b054d3af0d0bcd15c628127399924cee17c32ae8">tenstorrent/skills の固定版</a>（<code>b054d3af0d0bcd15c628127399924cee17c32ae8</code>）の SKILL.md と、判断に必要な同梱資料です。参照行は該当する指示の目印です。機器や外部サービス、別リポジトリの実行環境は検証していません。元の開発作業を行う場合は原資料の前提と例外を確認してください。</p>
+<p>原資料　Tenstorrent skills © 2026 Tenstorrent USA, Inc.　<a href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/LICENSE">LICENSE</a> ・ <a href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/NOTICE">NOTICE</a> ・ <a href="https://github.com/tenstorrent/skills/blob/b054d3af0d0bcd15c628127399924cee17c32ae8/SOURCES.md">出典と貢献者</a></p>
+<p>分解・理解・溶解には <a href="https://github.com/RNA4219/sankai">sankai</a> を使用しました。業務への応用と例は Intent Probe 独自のものです。<a href="../skills/intent-probe/SKILL.md">スキル本体を読む</a></p>
+</footer>
+</body>
+</html>
