@@ -1,0 +1,7 @@
+interface:
+  display_name: "Intent Probe"
+  short_description: "顧客の要望と仕様のずれを探り、解釈を見分ける一問を作る"
+  default_prompt: "$intent-probe 指定した顧客の発言と仕様を読み、意図の仮説、別解、反例、確認したい一問を示してください。"
+
+policy:
+  allow_implicit_invocation: false
